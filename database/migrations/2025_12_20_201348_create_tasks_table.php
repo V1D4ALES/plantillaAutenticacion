@@ -10,12 +10,14 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('tasks', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('tasks', function (Blueprint $table) {
+        $table->id();
+        $table->string('title'); // Nombre de la tarea
+        $table->boolean('completed')->default(false); // Estado de la tarea
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
