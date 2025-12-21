@@ -26,6 +26,11 @@ class SideMenu
                     ]
                 ]
             ],
+            'tasks' => [
+                'icon' => 'check-square',
+                'route_name' => 'tasks.index',
+                'title' => 'Mis Tareas'
+            ],
             'Configuraciones' => [
                 'icon' => 'file-text',
                 'title' => 'Configuraciones',
@@ -122,7 +127,7 @@ class SideMenu
                         'icon' => 'activity',
                         'title' => 'Sellers',
                         'sub_menu' => [
-                            'seller-list' => [
+                            'element-list' => [
                                 'icon' => 'zap',
                                 'route_name' => 'seller-list',
                                 'title' => 'Seller List'
@@ -356,7 +361,6 @@ class SideMenu
                     ]
                 ]
             ];
-            // $menu['divider'];
             $menu['components'] = [
                 'icon' => 'inbox',
                 'title' => 'Components',
@@ -533,11 +537,6 @@ class SideMenu
                     ]
                 ]
             ];
-            // 'logout' => [
-            //     'icon' => 'activity',
-            //     'route_name' => 'logout',
-            //     'title' => 'Logout'
-            // ],
         }
 
         return $menu;

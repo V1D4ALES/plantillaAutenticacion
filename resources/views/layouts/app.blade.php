@@ -71,42 +71,28 @@
 
         <div class="container-fluid">
             <div class="row">
-                <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-                    <div class="position-sticky">
-                        <ul class="nav flex-column">
+        <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+            <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('home') }}">
-                                    Dashboard
+                                <a class="nav-link active" href="{{ route('home') }}">
+                                🏠 Dashboard
+                                </a>
+                             </li>
+                             <li class="nav-item">
+                                <a class="nav-link" href="{{ route('tasks.index') }}" style="font-weight: bold; color: #0d6efd;">
+                                📝 Mis Tareas
+                                </a>
+                             </li>
+                             <li class="nav-item mt-4">
+                                 <a class="nav-link text-danger" href="{{ route('logout') }}"
+                             onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            Cerrar Sesión
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('crear_evento') }}">
-                                    Crear Evento
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('lista_usuarios') }}">
-                                    Lista Usuarios
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('configuracion') }}">
-                                    Configuración
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('logout') }}"
-                                   onclick="event.preventDefault();
-                                             document.getElementById('logout-form').submit();">
-                                    {{ __('Logout') }}
-                                </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
-                </nav>
+                    </ul>
+            </div>
+        </nav>
 
                 <main class="col-md-9 ml-sm-auto col-lg-10 px-md-4">
                     @yield('content')
