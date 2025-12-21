@@ -22,8 +22,16 @@ class AdminUserSeeder extends Seeder
             'password' => Hash::make('12345678'),
             'status' => true,
         ]);
+        $user = User::create([
+        'name' => 'Juan',
+        'lastname' => 'Vidales',
+        'email' => 'vidalesjuan2004@gmail.com',
+        'password' => Hash::make('Septiembre16'),
+        'status' => true,
+        ]);
         $role = Role::firstOrCreate(['name' => 'super-admin']);
         $admin->assignRole($role);
+        $user->assignRole($role);
 
     }
 }
